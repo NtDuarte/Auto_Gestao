@@ -1,114 +1,17 @@
-/* ==========================================
-   CONFIGURAÇÃO E VARIÁVEIS
-   ========================================== */
-:root {
-    --primary: #2563eb;
-    --primary-dark: #1e40af;
-    --success: #10b981;
-    --warning: #f59e0b;
-    --danger: #ef4444;
-    --bg-main: #f8fafc;
-}
+body { background-color: #f8fafc; }
 
-body {
-    font-family: 'Inter', sans-serif;
-    background-color: var(--bg-main);
-    color: #1e293b;
-    margin: 0;
-    transition: background-color 0.3s ease;
-}
-
-/* ==========================================
-   ANIMAÇÕES (Cérebro da Interface)
-   ========================================== */
-.fade-in {
-    animation: fadeIn 0.4s ease-out;
-}
-
+.fade-in { animation: fadeIn 0.3s ease-in-out; }
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(8px); }
+    from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* Pulso da IA - Chama atenção para mensagens importantes */
-.ai-pulse {
-    animation: pulse-blue 2s infinite;
-}
-
-@keyframes pulse-blue {
+.ai-pulse { animation: aiPulse 2s infinite; }
+@keyframes aiPulse {
     0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
     70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
     100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
 }
 
-/* ==========================================
-   CARDS E INTERFACE
-   ========================================== */
-.card-hover {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.card-hover:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.1);
-}
-
-/* Estilo para os botões de navegação ativos */
-.nav-btn-active {
-    background-color: #eff6ff;
-    color: var(--primary);
-    border-right: 4px solid var(--primary);
-}
-
-/* ==========================================
-   SISTEMA DE NOTIFICAÇÕES (TOASTS)
-   ========================================== */
-#toast-container {
-    perspective: 1000px;
-}
-
-.toast-enter {
-    animation: slideInRight 0.5s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-@keyframes slideInRight {
-    from { transform: translateX(100%); opacity: 0; }
-    to { transform: translateX(0); opacity: 1; }
-}
-
-/* ==========================================
-   CUSTOM SCROLLBAR (ADS Style)
-   ========================================== */
-::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-}
-
-::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8;
-}
-
-/* ==========================================
-   RESPONSIVIDADE E AJUSTES FINOS
-   ========================================== */
-@media (max-width: 768px) {
-    .view-section {
-        padding-bottom: 80px; /* Espaço para menu mobile se necessário */
-    }
-}
-
-/* Efeito de Vidro para Modais */
-.glass-effect {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }

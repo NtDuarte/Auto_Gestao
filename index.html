@@ -3,25 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Auto Gestão - Inteligência Automotiva</title>
-    
+    <title>Auto Gestão AI</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="styles.css">
-    <style>
-        .ai-pulse { animation: pulse 2s infinite; }
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
-            70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
-        }
-    </style>
 </head>
 <body class="text-slate-800 antialiased h-screen flex flex-col overflow-hidden font-['Inter']">
 
@@ -32,24 +19,22 @@
             <div class="hidden md:flex w-1/3 bg-blue-600 items-center justify-center p-6 text-white text-center">
                 <div>
                     <i class="fa-solid fa-robot text-5xl mb-4"></i>
-                    <h2 class="font-bold text-xl">Auto Gestão AI</h2>
+                    <h2 class="font-bold text-xl">Auto Gestão</h2>
                 </div>
             </div>
-            
             <div class="w-full md:w-2/3 p-8">
-                <h2 class="text-2xl font-bold text-slate-800 mb-2">Bem-vindo</h2>
-                <p class="text-sm text-slate-500 mb-6">Acesse sua garagem inteligente.</p>
+                <h2 class="text-2xl font-bold text-slate-800 mb-6">Acesse o Sistema</h2>
                 <div class="space-y-4">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Usuário</label>
-                        <input type="text" id="auth-username" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Usuário</label>
+                        <input type="text" id="auth-username" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Senha</label>
-                        <input type="password" id="auth-password" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Senha</label>
+                        <input type="password" id="auth-password" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
                     </div>
-                    <button onclick="handleLogin()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg transition-colors shadow-lg shadow-blue-200">Entrar</button>
-                    <button onclick="handleRegister()" class="w-full bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold py-2 rounded-lg transition-colors">Criar Conta</button>
+                    <button onclick="handleLogin()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg transition">Entrar</button>
+                    <button onclick="handleRegister()" class="w-full bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold py-2 rounded-lg transition">Criar Conta</button>
                 </div>
             </div>
         </div>
@@ -57,102 +42,203 @@
 
     <div id="app-screen" class="hidden flex h-full">
         <aside class="w-64 bg-white border-r border-slate-200 hidden md:flex flex-col">
-            <div class="p-6 border-b border-slate-100 flex items-center gap-3 text-blue-600">
-                <i class="fa-solid fa-robot text-2xl"></i>
+            <div class="p-6 border-b flex items-center gap-3 text-blue-600">
+                <i class="fa-solid fa-gauge-high text-2xl"></i>
                 <h1 class="font-bold text-lg tracking-tight text-slate-800">Auto Gestão</h1>
             </div>
-
             <nav class="flex-1 p-4 space-y-2">
-                <button onclick="switchView('dashboard')" class="nav-btn w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 font-medium bg-blue-50 text-blue-700">
+                <button onclick="switchView('dashboard')" class="w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 font-medium hover:bg-slate-100">
                     <i class="fa-solid fa-chart-pie w-5"></i> Dashboard
                 </button>
-                <button onclick="switchView('vehicles')" class="nav-btn w-full text-left px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 flex items-center gap-3 font-medium">
+                <button onclick="switchView('vehicles')" class="w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 font-medium hover:bg-slate-100">
                     <i class="fa-solid fa-car w-5"></i> Garagem
                 </button>
-                <button onclick="switchView('maintenance')" class="nav-btn w-full text-left px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 flex items-center gap-3 font-medium">
+                <button onclick="switchView('maintenance')" class="w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 font-medium hover:bg-slate-100">
                     <i class="fa-solid fa-wrench w-5"></i> Manutenção
                 </button>
-                <button onclick="switchView('fuel')" class="nav-btn w-full text-left px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-50 flex items-center gap-3 font-medium">
+                <button onclick="switchView('fuel')" class="w-full text-left px-4 py-3 rounded-lg flex items-center gap-3 font-medium hover:bg-slate-100">
                     <i class="fa-solid fa-gas-pump w-5"></i> Abastecimento
                 </button>
             </nav>
-
-            <div class="p-4 border-t border-slate-100 bg-slate-50">
+            <div class="p-4 border-t bg-slate-50">
                 <div class="flex items-center gap-3 mb-4">
-                    <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold shadow-md" id="user-avatar">?</div>
+                    <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold" id="user-avatar">?</div>
                     <div>
-                        <p class="text-sm font-bold text-slate-800" id="user-display-name">Carregando...</p>
-                        <span class="text-[10px] bg-blue-100 text-blue-600 px-2 py-0.5 rounded-full font-bold">ADS USER</span>
+                        <p class="text-sm font-bold text-slate-800" id="user-display-name">Usuário</p>
                     </div>
                 </div>
-                <button onclick="logout()" class="w-full text-xs text-red-500 hover:text-red-700 font-semibold flex items-center justify-center gap-2 py-2 border border-red-100 rounded-lg hover:bg-red-50 transition">
-                    <i class="fa-solid fa-right-from-bracket"></i> Sair do Sistema
+                <button onclick="logout()" class="w-full text-xs text-red-500 hover:text-red-700 font-semibold flex items-center gap-2">
+                    <i class="fa-solid fa-right-from-bracket"></i> Sair
                 </button>
             </div>
         </aside>
 
         <main class="flex-1 overflow-auto bg-slate-50">
             <div class="p-6 max-w-6xl mx-auto space-y-6">
-                
-                <div id="ai-assistant-card" class="bg-gradient-to-r from-blue-600 to-indigo-700 p-5 rounded-2xl shadow-lg text-white flex items-center justify-between ai-pulse">
+                <div id="ai-assistant-card" class="bg-gradient-to-r from-blue-600 to-indigo-700 p-5 rounded-2xl shadow-lg text-white flex items-center justify-between">
                     <div class="flex items-center gap-4">
-                        <div class="bg-white/20 p-3 rounded-xl backdrop-blur-sm">
-                            <i class="fa-solid fa-wand-magic-sparkles text-2xl"></i>
-                        </div>
+                        <i class="fa-solid fa-wand-magic-sparkles text-2xl"></i>
                         <div>
                             <h3 class="font-bold text-lg">Assistente Auto Gestão</h3>
-                            <p id="ai-status-message" class="text-blue-100 text-sm italic">Analisando seu veículo... Tudo parece em ordem!</p>
+                            <p id="ai-status-message" class="text-blue-100 text-sm italic">Pronto para analisar seu veículo.</p>
                         </div>
                     </div>
-                    <button onclick="runAiDiagnostic()" class="bg-white text-blue-600 px-4 py-2 rounded-lg text-xs font-bold hover:bg-blue-50 transition">RE-ANALISAR</button>
                 </div>
 
-                <div class="flex justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-                    <div class="flex items-center gap-3">
-                        <div class="bg-blue-100 text-blue-600 p-2 rounded-lg"><i class="fa-solid fa-key"></i></div>
-                        <div>
-                            <p class="text-xs text-slate-500 uppercase font-semibold text-[10px]">Veículo Ativo</p>
-                            <select id="active-vehicle-select" onchange="changeActiveVehicle()" class="font-bold text-slate-800 bg-transparent border-none focus:ring-0 cursor-pointer p-0">
-                                <option value="">Nenhum veículo</option>
-                            </select>
-                        </div>
-                    </div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border flex items-center gap-4">
+                    <label class="text-xs font-bold text-slate-400 uppercase">Veículo Ativo:</label>
+                    <select id="active-vehicle-select" onchange="changeActiveVehicle()" class="font-bold text-slate-800 bg-transparent border-none outline-none cursor-pointer flex-1">
+                        <option value="">Nenhum veículo</option>
+                    </select>
                 </div>
 
                 <div id="view-dashboard" class="view-section space-y-6">
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 relative overflow-hidden">
-                            <div class="flex justify-between items-start mb-4">
-                                <div><p class="text-sm text-slate-500 font-medium">Troca de Óleo</p><h3 class="text-2xl font-bold text-slate-800 mt-1" id="oil-next-km">--- km</h3></div>
-                                <div class="p-2 bg-yellow-50 text-yellow-600 rounded-lg"><i class="fa-solid fa-oil-can"></i></div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border">
+                            <p class="text-sm text-slate-500">Próxima Troca de Óleo</p>
+                            <h3 class="text-2xl font-bold" id="oil-next-km">--- km</h3>
+                            <div class="w-full bg-slate-100 rounded-full h-2 mt-4">
+                                <div id="oil-progress-bar" class="bg-blue-600 h-2 rounded-full" style="width: 0%"></div>
                             </div>
-                            <div class="w-full bg-slate-100 rounded-full h-2 mb-2"><div id="oil-progress-bar" class="bg-yellow-500 h-2 rounded-full transition-all duration-1000" style="width: 0%"></div></div>
-                            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider" id="oil-status-text">Sem dados</p>
+                            <p id="oil-status-text" class="text-[10px] mt-1 font-bold text-slate-400"></p>
                         </div>
-                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 relative overflow-hidden">
-                            <div class="flex justify-between items-start mb-4">
-                                <div><p class="text-sm text-slate-500 font-medium">Gasto no Mês</p><h3 class="text-2xl font-bold text-slate-800 mt-1" id="month-expense">R$ 0,00</h3></div>
-                                <div class="p-2 bg-green-50 text-green-600 rounded-lg"><i class="fa-solid fa-wallet"></i></div>
-                            </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border">
+                            <p class="text-sm text-slate-500">Gasto no Mês</p>
+                            <h3 class="text-2xl font-bold" id="month-expense">R$ 0,00</h3>
                         </div>
-                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 relative overflow-hidden">
-                            <div class="flex justify-between items-start mb-4">
-                                <div><p class="text-sm text-slate-500 font-medium">Consumo Médio</p><h3 class="text-2xl font-bold text-slate-800 mt-1" id="avg-consumption">--- km/L</h3></div>
-                                <div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg"><i class="fa-solid fa-road"></i></div>
-                            </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border">
+                            <p class="text-sm text-slate-500">Consumo Médio</p>
+                            <h3 class="text-2xl font-bold" id="avg-consumption">--- km/L</h3>
                         </div>
                     </div>
-
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-                        <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
-                            <i class="fa-solid fa-chart-line text-blue-500"></i> Evolução de Gastos
-                        </h3>
-                        <div class="h-64"><canvas id="expensesChart"></canvas></div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border h-80">
+                        <canvas id="expensesChart"></canvas>
                     </div>
                 </div>
 
+                <div id="view-vehicles" class="view-section hidden space-y-6">
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-xl font-bold">Minha Garagem</h2>
+                        <button onclick="openModal('vehicle-modal')" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm">Novo Veículo</button>
+                    </div>
+                    <div id="vehicles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </div>
+
+                <div id="view-maintenance" class="view-section hidden space-y-6">
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-xl font-bold">Manutenções</h2>
+                        <button onclick="prepareNewMaintenance()" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm">Adicionar Registro</button>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+                        <table class="w-full text-left">
+                            <thead class="bg-slate-50 text-xs text-slate-500 font-bold">
+                                <tr>
+                                    <th class="p-4">Data</th>
+                                    <th class="p-4">Descrição</th>
+                                    <th class="p-4">KM</th>
+                                    <th class="p-4">Custo</th>
+                                    <th class="p-4">Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="maintenance-list" class="divide-y text-sm"></tbody>
+                        </table>
+                        <div id="empty-maintenance" class="p-8 text-center text-slate-400 hidden">Nenhum registro.</div>
+                    </div>
+                </div>
+
+                <div id="view-fuel" class="view-section hidden space-y-6">
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-xl font-bold">Abastecimentos</h2>
+                        <button onclick="prepareNewFuel()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm">Novo Abastecimento</button>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+                        <table class="w-full text-left">
+                            <thead class="bg-slate-50 text-xs text-slate-500 font-bold">
+                                <tr>
+                                    <th class="p-4">Data</th>
+                                    <th class="p-4">Litros</th>
+                                    <th class="p-4">Total</th>
+                                    <th class="p-4">Eficiência</th>
+                                    <th class="p-4">Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fuel-list" class="divide-y text-sm"></tbody>
+                        </table>
+                        <div id="empty-fuel" class="p-8 text-center text-slate-400 hidden">Nenhum registro.</div>
+                    </div>
+                </div>
+            </div>
         </main>
+    </div>
+
+    <div id="vehicle-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl w-full max-w-md p-6 shadow-2xl">
+            <h3 class="text-lg font-bold mb-4">Adicionar Veículo</h3>
+            <form onsubmit="saveVehicle(event)" class="space-y-4">
+                <input type="text" id="v-model" placeholder="Modelo" class="w-full p-2 border rounded" required>
+                <input type="text" id="v-plate" placeholder="Placa" class="w-full p-2 border rounded">
+                <select id="v-type" class="w-full p-2 border rounded">
+                    <option value="car">Carro</option>
+                    <option value="motorcycle">Moto</option>
+                </select>
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="number" id="v-km" placeholder="KM Atual" class="w-full p-2 border rounded" required>
+                    <input type="number" id="v-oil-interval" placeholder="Troca Óleo (Ex: 5000)" class="w-full p-2 border rounded" required>
+                </div>
+                <div class="flex justify-end gap-2 pt-4">
+                    <button type="button" onclick="closeModal('vehicle-modal')" class="px-4 py-2 text-slate-500">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded font-bold">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="maintenance-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl w-full max-w-md p-6 shadow-2xl">
+            <h3 class="text-lg font-bold mb-4">Novo Registro</h3>
+            <form onsubmit="saveMaintenance(event)" class="space-y-4">
+                <select id="m-type" onchange="toggleOilField()" class="w-full p-2 border rounded">
+                    <option value="preventive">Preventiva</option>
+                    <option value="corrective">Corretiva</option>
+                    <option value="oil_change">Troca de Óleo</option>
+                </select>
+                <input type="text" id="m-desc" placeholder="Descrição" class="w-full p-2 border rounded" required>
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="date" id="m-date" class="w-full p-2 border rounded" required>
+                    <input type="number" id="m-km" placeholder="KM no ato" class="w-full p-2 border rounded" required>
+                </div>
+                <input type="number" step="0.01" id="m-cost" placeholder="Custo (R$)" class="w-full p-2 border rounded" required>
+                <div id="next-oil-field" class="hidden p-3 bg-yellow-50 border border-yellow-200 rounded">
+                    <label class="text-xs font-bold text-yellow-700">KM da Próxima Troca</label>
+                    <input type="number" id="m-next-oil" class="w-full p-2 border rounded">
+                </div>
+                <div class="flex justify-end gap-2 pt-4">
+                    <button type="button" onclick="closeModal('maintenance-modal')" class="px-4 py-2 text-slate-500">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded font-bold">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="fuel-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl w-full max-w-md p-6 shadow-2xl">
+            <h3 class="text-lg font-bold mb-4">Abastecimento</h3>
+            <form onsubmit="saveFuel(event)" class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="date" id="f-date" class="w-full p-2 border rounded" required>
+                    <input type="number" id="f-km" placeholder="KM Atual" class="w-full p-2 border rounded" required>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="number" step="0.01" id="f-liters" placeholder="Litros" class="w-full p-2 border rounded" required>
+                    <input type="number" step="0.01" id="f-price" placeholder="R$/Litro" class="w-full p-2 border rounded" required>
+                </div>
+                <input type="text" id="f-total" placeholder="Total (R$)" class="w-full p-2 border rounded bg-slate-50" readonly>
+                <div class="flex justify-end gap-2 pt-4">
+                    <button type="button" onclick="closeModal('fuel-modal')" class="px-4 py-2 text-slate-500">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded font-bold">Salvar</button>
+                </div>
+            </form>
+        </div>
     </div>
 
     <script src="script.js"></script>
